@@ -1,0 +1,10 @@
+# Godot 4 (per-mini build cache, anywhere a project.godot lives)
+.godot/
+
+# Per-platform export folders (only under minis)
+minis/*/android/
+minis/*/ios/
+minis/*/export/
+
+# macOS
+.DS_Store

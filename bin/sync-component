@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if [ $# -lt 2 ]; then
+  echo "usage: bin/sync-component <component> <mini>" >&2
+  echo "example: bin/sync-component health click-the-mole" >&2
+  exit 1
+fi
+component="$1"
+mini="$2"
+src="components/$component"
+dst="minis/$mini/scenes/components/$component"
+mkdir -p "$(dirname "$dst")"
+rm -rf "$dst"
+cp -r "$src" "$dst"
+sha="$(git rev-parse --short HEAD)"
+ts="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "$component@$sha — synced $ts" >> "minis/$mini/COMPONENTS.md"
